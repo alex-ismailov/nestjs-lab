@@ -1,0 +1,123 @@
+{
+  "name": "nestjs-lab",
+  "dockerComposeFile": "../docker-compose-dev.yaml",
+  "service": "api",
+  "workspaceFolder": "/app",
+  "shutdownAction": "stopCompose",
+  "containerUser": "root",
+  "mounts": ["type=bind,source=${localEnv:HOME}/.ssh,target=/root/.ssh"],
+  "runArgs": ["--memory=4gb"],
+  "containerEnv": {
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "SHELL": "/bin/zsh"
+  },
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/app/node_modules/.bin"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-typescript-next",
+        "ms-azuretools.vscode-docker",
+        "dsznajder.es7-react-js-snippets",
+        "yoavbls.pretty-ts-errors",
+        "usernamehw.errorlens",
+        "visualstudioexptteam.vscodeintellicode",
+        "pkief.material-icon-theme",
+        "streetsidesoftware.code-spell-checker",
+        "IBM.output-colorizer",
+        "ms-vscode.vscode-json",
+        "humao.rest-client"
+      ],
+      "keybindings": [],
+      "settings": {
+        "window.title": "${activeEditorLong}${separator}${rootName}",
+        "workbench.iconTheme": "material-icon-theme",
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.profiles.linux": {
+          "zsh": {
+            "path": "/bin/zsh",
+            "args": []
+          }
+        },
+        "terminal.integrated.fontSize": 14,
+        "terminal.integrated.fontFamily": "Consolas, 'Courier New', monospace",
+        "files.eol": "\n",
+        "files.associations": {
+          "*.js": "javascript",
+          "*.jsx": "javascriptreact",
+          "*.ts": "typescript",
+          "*.tsx": "typescriptreact"
+        },
+        "files.exclude": {
+          "**/.git": true,
+          "**/.DS_Store": true,
+          "**/.next": true,
+          "**/node_modules/**": true
+        },
+        "files.watcherExclude": {
+          "**/.git/objects/**": true,
+          "**/node_modules/**": true,
+          "**/.next/**": true
+        },
+        "search.exclude": {
+          ".devcontainer": true,
+          ".next": true,
+          "**/node_modules/**": true
+        },
+        "eslint.validate": [
+          "javascript",
+          "javascriptreact",
+          "typescript",
+          "typescriptreact"
+        ],
+        "editor.formatOnSave": true,
+        "editor.tabSize": 2,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "explicit",
+          "source.organizeImports": "never"
+        },
+        "typescript.suggest.autoImports": true,
+        "typescript.preferences.organizeImports": false,
+        "typescript.format.enable": false,
+        "javascript.format.enable": false,
+        "[javascript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[javascriptreact]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[typescript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[typescriptreact]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "typescript.preferences.importModuleSpecifier": "relative",
+        "git.enabled": true
+      }
+    }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "installOhMyZsh": true,
+      "configureZshAsDefaultShell": true,
+      "username": "root"
+    }
+  },
+  "forwardPorts": [3000, 3003],
+  "portsAttributes": {
+    "3000": {
+      "label": "NestJS API"
+    },
+    "3003": {
+      "label": "Next.js Client"
+    }
+  },
+  "postCreateCommand": "git config --global --add safe.directory /app && cp .devcontainer/zshrc /root/.zshrc && chmod 600 /root/.ssh/* 2>/dev/null || true",
+  "remoteUser": "root"
+}

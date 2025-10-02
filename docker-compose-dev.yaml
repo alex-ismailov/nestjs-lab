@@ -1,0 +1,53 @@
+name: nestjs-lab
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile.dev
+    image: nestjs-lab-api.dev
+    container_name: nestjs-lab-api
+    depends_on:
+      - db
+    ports:
+      - '3000:3000'
+    volumes:
+      - .:/app:cached
+      - nestjs-lab-api_node_modules:/app/node_modules
+    environment:
+      - NODE_ENV=development
+
+  db:
+    image: postgres:16-alpine
+    container_name: nestjs-lab-db
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: nestjs-lab-db-dev
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - nestjs-lab-db:/var/lib/postgresql/data
+
+  client:
+    build:
+      context: .
+      dockerfile: apps/client/Dockerfile.dev
+    image: nestjs-lab-client.dev
+    container_name: nestjs-lab-client
+    depends_on:
+      - api
+    volumes:
+      - .:/app:cached
+      - nestjs-lab-client_node_modules:/app/node_modules
+    ports:
+      - '3003:3003'
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://api:3000
+
+volumes:
+  nestjs-lab-api_node_modules:
+  nestjs-lab-db:
+  nestjs-lab-client_node_modules:

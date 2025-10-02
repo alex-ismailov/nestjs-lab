@@ -1,0 +1,20 @@
+FROM node:22.20.0-alpine
+
+RUN apk update && \
+    apk upgrade --no-cache && \
+    apk add --no-cache build-base curl openssh-client util-linux && \
+    rm -rf /var/cache/apk/* && \
+    corepack enable && corepack prepare yarn@4.5.3 --activate
+
+WORKDIR /app
+
+COPY package.json yarn.lock .yarnrc.yml ./
+RUN yarn install
+
+COPY . .
+
+WORKDIR /app/apps/client
+
+EXPOSE 3003
+
+CMD ["sleep", "infinity"]

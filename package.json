@@ -1,4 +1,41 @@
 {
   "name": "nestjs-lab",
-  "packageManager": "yarn@4.5.3"
+  "version": "1.0.0",
+  "description": "NestJS Lab Project",
+  "private": true,
+  "packageManager": "yarn@4.5.3",
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "dev:api": "nx run api:start:dev",
+    "prod:api": "nx build api && nx serve api",
+    "build:api": "nx build api",
+    "g:resource": "nx exec --project=api -- nest g resource"
+  },
+  "devDependencies": {
+    "@nx/eslint": "21.6.3",
+    "@nx/eslint-plugin": "21.6.3",
+    "@nx/js": "21.6.3",
+    "@nx/next": "21.6.3",
+    "@swc-node/register": "~1.9.1",
+    "@swc/core": "~1.5.7",
+    "@swc/helpers": "~0.5.11",
+    "@typescript-eslint/eslint-plugin": "^7.16.0",
+    "@typescript-eslint/parser": "^7.16.0",
+    "eslint": "~8.57.0",
+    "eslint-config-prettier": "^10.0.0",
+    "jsonc-eslint-parser": "^2.1.0",
+    "next": "^14.0.0",
+    "nx": "21.6.3",
+    "prettier": "^2.6.2",
+    "ts-node": "^10.9.2",
+    "tslib": "^2.3.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  }
 }
